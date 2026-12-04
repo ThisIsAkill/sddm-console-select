@@ -423,9 +423,10 @@ FocusScope {
         id: activateForm
         interval: 600
         onTriggered: {
-            if (!root.form || root.summoned || !Window.window)
+            var win = root.Window.window     // a Timer is not an Item: ask the root
+            if (!root.form || root.summoned || !win)
                 return
-            Window.window.requestActivate()
+            win.requestActivate()
             if (!root.shelfOpen)
                 root.focusPassword()
         }
