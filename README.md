@@ -1,0 +1,94 @@
+# Console Select
+
+One SDDM theme (Qt 6 / `sddm-greeter-qt6`) with twelve login styles inspired by
+game console eras, switchable at the login screen:
+
+PS1 · PS2 · PS3 · PS4 · PS5 · N64 · Xbox · Xbox 360 · Game Boy · Game Boy Color · NES · GameCube
+
+All artwork is original: shapes, colours, motion and type only. No logos,
+trademarks, console assets, fonts or sounds are used. Console names appear only
+as plain descriptive text in the switcher. This project is not affiliated with
+or endorsed by any console maker.
+
+## Install
+
+    sudo ./install.sh
+
+This copies `console-select/` to `/usr/share/sddm/themes/console-select` and
+writes `/etc/sddm.conf.d/10-console-select.conf` (`[Theme] Current=console-select`).
+Remove everything again with `sudo ./install.sh --uninstall`.
+
+Requirements: `sddm` 0.21 with the Qt 6 greeter, `qt6-declarative`
+(QtQuick, QtQuick.Effects, QtCore). Nothing is compiled on the target; the
+shaders ship precompiled (`shaders/*.frag.qsb`, built with Qt 6.12 `qsb --qt6`).
+If a shader cannot be loaded each style falls back to a flat backdrop.
+
+Preview without logging out:
+
+    sddm-greeter-qt6 --test-mode --theme /usr/share/sddm/themes/console-select
+
+## Switching styles
+
+| Key | Action |
+| --- | --- |
+| F1 | open / close the cartridge shelf (arrows choose, Enter inserts, Esc closes) |
+| F2 / Shift+F2 | next / previous style directly |
+| F3 | next user (also Up / Down in the password field) |
+| F4 | next session |
+| F5 | next keyboard layout (when more than one is configured) |
+| Tab | move between buttons; Enter or Space activates |
+| Esc | clear the password |
+
+With the mouse: the pill in the bottom-left corner opens the shelf; click a
+cartridge.
+
+By default the style is shuffled: every time the login screen starts it shows
+another one, each style once before any repeats. A style picked with F1/F2
+applies for that moment only. With `shuffle=false` the last style picked is
+remembered instead. Either way the state lives in
+`/var/lib/sddm/.config/console-select.conf` (the greeter runs as the `sddm`
+user).
+
+## Settings (`console-select/theme.conf`)
+
+- `shuffle` — `true` (default): another style at every start. `false`: keep
+  the last one picked.
+- `defaultStyle` — with `shuffle=false`, the style used until one is chosen:
+  `ps1 ps2 ps3 ps4 ps5 n64 xbox x360 gb gbc nes gc`.
+- `formScreen` — output that carries the login form (default `DP-2`). Other
+  screens show the style's backdrop and clock. If that output is not connected
+  SDDM's primary screen is used. If keyboard input ever lands on a backdrop
+  screen, typing or clicking there brings the form up on it (in the same
+  style). Output names follow the display server: with SDDM on X11 and the
+  NVIDIA driver they are `xrandr` names such as `DP-0` or `HDMI-0`, which can
+  differ from the Wayland names. Making the form's output primary in SDDM's
+  Xsetup script (`xrandr --output DP-2 --primary`) gives it the keyboard at
+  start.
+- `defaultSession` — session preselected on first use (`plasma` = Plasma Wayland).
+- `clock24` — `false` for a 12-hour clock.
+- `uiScale` — size of the whole interface in every style (default `1.0`). The
+  interface follows the screen height; raise this (for example `1.3`–`1.5`) for
+  a bigger, TV-like look, lower it for a denser one. Backdrops are not affected.
+- `ps5Tone` — `dark` (default) or `light` for the pearl version of the PS5 style.
+
+After installing, edit `/usr/share/sddm/themes/console-select/theme.conf`, or
+put overrides in `theme.conf.user` next to it.
+
+## Layout
+
+    console-select/
+      Main.qml, Greeter.qml     shared logic: users, sessions, login, clock, persistence, switcher
+      components/               behaviour-only building blocks (button, password field, avatar, pixel stage…)
+      styles/                   one file per console style
+      shaders/                  GLSL sources and compiled .qsb
+      fonts/                    bundled fonts with their licences
+    tools/                      preview harness, contact sheet and shader build scripts (not installed)
+
+Rebuild shaders after editing a `.frag`: `tools/build-shaders.sh`.
+Render previews in a private virtual KWin: `tools/preview.sh "<script>"` (see `tools/HarnessMain.qml`).
+
+## Licences
+
+Code and artwork: GPL-3.0-or-later (see `LICENSE`).
+Fonts, each under the SIL Open Font License 1.1 (texts in `console-select/fonts/`):
+Press Start 2P, Michroma, Oxanium, Outfit, Lilita One, Varela Round.

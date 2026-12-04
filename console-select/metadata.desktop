@@ -1,0 +1,14 @@
+[SddmGreeterTheme]
+Name=Console Select
+Description=Twelve switchable login styles inspired by classic game console eras
+Type=sddm-theme
+Version=1.0
+Website=
+Screenshot=preview.png
+MainScript=Main.qml
+ConfigFile=theme.conf
+TranslationsDirectory=translations
+Theme-Id=console-select
+Theme-API=2.0
+License=GPL-3.0-or-later
+QtVersion=6
