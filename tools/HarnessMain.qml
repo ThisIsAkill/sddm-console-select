@@ -30,6 +30,8 @@ Item {
         else if (a === "type") g.password = arg
         else if (a === "shelf") g.shelfOpen = arg === "1"
         else if (a === "user") g.stepUser(parseInt(arg))
+        // Placeholder account for public screenshots (no real name or photo).
+        else if (a === "demouser") { g.users = [{ name: "player", realName: arg || "Player One", icon: "" }]; g.userIndex = 0 }
         else if (a === "busy") g.busy = arg === "1"
         else if (a === "fps") { console.log("frames", h.frames, "ms", Date.now() - h.started); h.frames = 0; h.started = Date.now() }
         else if (a === "quit") Qt.quit()

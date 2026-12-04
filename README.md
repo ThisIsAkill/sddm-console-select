@@ -10,6 +10,25 @@ trademarks, console assets, fonts or sounds are used. Console names appear only
 as plain descriptive text in the switcher. This project is not affiliated with
 or endorsed by any console maker.
 
+![All twelve styles](docs/screenshots/overview.jpg)
+
+## Styles
+
+Every backdrop is animated (a GPU shader); these are single frames at 2560×1440.
+
+| | |
+|---|---|
+| **PS1**<br>![PS1](docs/screenshots/ps1.jpg) | **PS2**<br>![PS2](docs/screenshots/ps2.jpg) |
+| **PS3**<br>![PS3](docs/screenshots/ps3.jpg) | **PS4**<br>![PS4](docs/screenshots/ps4.jpg) |
+| **PS5**<br>![PS5](docs/screenshots/ps5.jpg) | **N64**<br>![N64](docs/screenshots/n64.jpg) |
+| **Xbox**<br>![Xbox](docs/screenshots/xbox.jpg) | **Xbox 360**<br>![Xbox 360](docs/screenshots/x360.jpg) |
+| **Game Boy**<br>![Game Boy](docs/screenshots/gb.jpg) | **Game Boy Color**<br>![Game Boy Color](docs/screenshots/gbc.jpg) |
+| **NES**<br>![NES](docs/screenshots/nes.jpg) | **GameCube**<br>![GameCube](docs/screenshots/gc.jpg) |
+
+The style switcher (F1):
+
+![Style switcher](docs/screenshots/switcher.jpg)
+
 ## Install
 
     sudo ./install.sh
