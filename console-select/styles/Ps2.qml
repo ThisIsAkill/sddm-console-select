@@ -105,7 +105,7 @@ Item {
                 color: s.ctx.failing ? "#ffb0b8" : s.dim
             }
             Item { width: 1; height: 8 * s.u }
-            Quiet { caption: "Session"; label: s.ctx.sessionLabel; onClicked: s.ctx.stepSession(1) }
+            Quiet { caption: s.ctx.sessionCaption; label: s.ctx.sessionText; visible: s.ctx.sessionsShown; onClicked: s.ctx.stepSession(1) }
             Quiet { caption: "Keyboard"; label: s.ctx.layoutLabel; visible: s.ctx.multiLayout; onClicked: s.ctx.stepLayout() }
             Quiet { caption: "User"; label: "Next"; visible: s.ctx.users.length > 1; onClicked: s.ctx.stepUser(1) }
         }

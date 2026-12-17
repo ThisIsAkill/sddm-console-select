@@ -145,3 +145,47 @@ the Limine wallpaper.
     plymouth/console-select/    Plymouth script theme (installed)
     plymouth/render.py          draws its images and the Limine wallpaper
     limine/                     wallpaper, interface options, install script
+
+## Plasma splash and lock screen (`plasma/`)
+
+The same styles carry on after the login screen: a start-up splash while
+Plasma loads, and the lock screen. Both are installed for the current user
+only, without root:
+
+    plasma/install.sh
+
+- **Splash** — a Plasma global theme `console-select` that holds only a
+  splash; nothing else of the global theme is applied. The style's backdrop
+  rises out of black, the clock stays where it was, and a hairline in the
+  style's colour fills as Plasma starts. It sets `ksplashrc [KSplash]
+  Theme=console-select` and does not slow the login: the splash closes the
+  moment the desktop is ready.
+- **Lock screen** — the login form, with Unlock in place of Sign in and
+  Switch user in place of the session choice; Sleep, keyboard layouts, F1/F2
+  and the shelf work as on the login screen. The form appears on the screen
+  that has the keyboard (`formScreen`, default `DP-2`, until one does); the
+  others show the backdrop and clock. Since Plasma 6.5 the lock screen comes
+  from the Plasma shell package rather than a global theme, so it is a small
+  shell package `console-select.lockscreen` that contains only the lock
+  screen. KWin is told to use it through a drop-in,
+  `~/.config/systemd/user/plasma-kwin_wayland.service.d/console-select-lockscreen.conf`
+  (`PLASMA_DEFAULT_SHELL`); plasmashell keeps its own shell. It takes effect
+  at the next login. If it ever failed to load, the screen locker falls back
+  to its built-in lock screen.
+
+Both show the style the login screen showed. The login screen leaves it in
+`/tmp/console-select-style.conf` (after reinstalling the SDDM theme with this
+version); without it the lock screen shuffles through the styles on its own
+(`~/.config/console-select-lock.conf`) and the splash repeats the last one.
+
+Lock screen settings go in `~/.config/kscreenlockerrc` under
+`[Greeter][LnF][General]`: `formScreen`, `shuffle`, `defaultStyle`, `clock24`,
+`uiScale`, `ps5Tone`, with the same meaning as in `theme.conf`.
+
+Try them without logging out or locking:
+
+    ksplashqml --test --window console-select
+    /usr/lib/kscreenlocker_greet --testing --shell console-select.lockscreen
+
+`plasma/install.sh --uninstall` removes both and puts back the previous
+splash setting (Breeze when none was set).

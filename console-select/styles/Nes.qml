@@ -78,7 +78,7 @@ Item {
             }
             Row {
                 spacing: 40 * s.u
-                Quiet { ink: s.ink; dim: s.dim; family: s.ctx.fonts.sans; px: 23 * s.u; caption: "Session"; label: s.ctx.sessionLabel; onClicked: s.ctx.stepSession(1) }
+                Quiet { ink: s.ink; dim: s.dim; family: s.ctx.fonts.sans; px: 23 * s.u; caption: s.ctx.sessionCaption; label: s.ctx.sessionText; visible: s.ctx.sessionsShown; onClicked: s.ctx.stepSession(1) }
                 Quiet { ink: s.ink; dim: s.dim; family: s.ctx.fonts.sans; px: 23 * s.u; caption: "Keyboard"; label: s.ctx.layoutLabel; visible: s.ctx.multiLayout; onClicked: s.ctx.stepLayout() }
                 Quiet { ink: s.ink; dim: s.dim; family: s.ctx.fonts.sans; px: 23 * s.u; label: "Next user"; visible: s.ctx.users.length > 1; onClicked: s.ctx.stepUser(1) }
             }

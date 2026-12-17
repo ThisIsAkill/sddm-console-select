@@ -74,7 +74,7 @@ Item {
                 height: 30 * s.u; font.pixelSize: 20 * s.u
                 text: s.ctx.failing ? "That password didn’t match" : (s.ctx.capsLock ? "Caps Lock is on" : (s.ctx.busy ? "Loading…" : ""))
             }
-            Word { caption: "Session"; label: s.ctx.sessionLabel; onClicked: s.ctx.stepSession(1) }
+            Word { caption: s.ctx.sessionCaption; label: s.ctx.sessionText; visible: s.ctx.sessionsShown; onClicked: s.ctx.stepSession(1) }
             Word { caption: "Keyboard"; label: s.ctx.layoutLabel; visible: s.ctx.multiLayout; onClicked: s.ctx.stepLayout() }
             Word { label: "Next player"; visible: s.ctx.users.length > 1; onClicked: s.ctx.stepUser(1) }
         }

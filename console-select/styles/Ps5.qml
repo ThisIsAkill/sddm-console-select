@@ -128,7 +128,7 @@ Item {
             anchors.horizontalCenter: parent.horizontalCenter
             y: entry.y + entry.height + 18 * s.u
             font.pixelSize: 18 * s.u
-            text: s.ctx.failing ? "That password didn’t match" : (s.ctx.capsLock ? "Caps Lock is on" : (s.ctx.busy ? "Signing in…" : s.ctx.sessionLabel))
+            text: s.ctx.failing ? "That password didn’t match" : (s.ctx.capsLock ? "Caps Lock is on" : (s.ctx.busy ? s.ctx.busyText : s.ctx.sessionLabel))
             color: s.ctx.failing ? (s.light ? "#b02a2a" : "#ffb0b0") : s.soft
         }
 
@@ -136,7 +136,7 @@ Item {
             anchors.horizontalCenter: parent.horizontalCenter
             y: parent.height - 150 * s.u
             spacing: 26 * s.u
-            Dot { glyph: "screen"; label: "Session"; onClicked: s.ctx.stepSession(1) }
+            Dot { glyph: s.ctx.sessionGlyph; label: s.ctx.sessionCaption || s.ctx.sessionText; visible: s.ctx.sessionsShown; onClicked: s.ctx.stepSession(1) }
             Dot { glyph: "keys"; label: s.ctx.layoutLabel; visible: s.ctx.multiLayout; onClicked: s.ctx.stepLayout() }
             Dot { glyph: "sleep"; label: "Rest"; visible: s.ctx.canSuspend; onClicked: s.ctx.suspend() }
             Dot { glyph: "restart"; label: "Restart"; visible: s.ctx.canReboot; onClicked: s.ctx.reboot() }

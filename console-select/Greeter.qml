@@ -94,6 +94,7 @@ FocusScope {
         if (root.form && root.started && store.value("style", "") !== id) {
             store.setValue("style", id)
             store.sync()
+            handOver(id)
         }
         if (immediate)
             loadStyle()
@@ -126,6 +127,7 @@ FocusScope {
         store.setValue("bag", bag.join(","))
         store.setValue("style", pick)
         store.sync()
+        handOver(pick)
         return pick
     }
     function stepStyle(d) {
@@ -145,6 +147,17 @@ FocusScope {
         location: StandardPaths.writableLocation(StandardPaths.GenericConfigLocation) + "/console-select.conf"
     }
     property bool started: false
+    // The style on screen is also left in /tmp (world-readable, gone at
+    // reboot) so that the Plasma splash and lock screen of the session that
+    // follows can carry it on. The store above is private to `sddm`.
+    Settings {
+        id: handoff
+        location: "file:///tmp/console-select-style.conf"
+    }
+    function handOver(id) {
+        handoff.setValue("style", id)
+        handoff.sync()
+    }
     // SDDM opens one view per screen, each with its own QML engine. The
     // views follow each other by re-reading the stored choice.
     Timer {
@@ -184,6 +197,16 @@ FocusScope {
         if (sessions.length > 1)
             sessionIndex = (sessionIndex + d + sessions.length) % sessions.length
     }
+    function pickSession(i) { sessionIndex = i }
+
+    // Words and controls that the Plasma lock screen (plasma/) words
+    // differently; styles read them from here.
+    readonly property string verb: "Sign in"
+    readonly property string busyText: "Signing in…"
+    readonly property string sessionCaption: "Session"
+    readonly property string sessionText: sessionLabel
+    readonly property string sessionGlyph: "screen"
+    readonly property bool sessionsShown: true
 
     Instantiator {
         model: userModel
@@ -388,6 +411,10 @@ FocusScope {
         NumberAnimation { target: stage; property: "opacity"; to: 1; duration: 380; easing.type: Easing.OutCubic }
     }
 
+    // Start-up: the picture rises out of black, carrying on from the boot
+    // splash (which hands over on a black screen).
+    NumberAnimation { id: rise; target: stage; property: "opacity"; from: 0; to: 1; duration: 900; easing.type: Easing.OutCubic }
+
     Switcher {
         id: shelf
         ctx: root
@@ -407,7 +434,9 @@ FocusScope {
             wanted = (config.defaultStyle || "").toString()
         if (indexOfStyle(wanted) < 0)
             wanted = "ps2"
+        stage.opacity = 0
         setStyle(wanted, true)
+        rise.start()
         started = true
         if (form && Window.window)
             Window.window.requestActivate()

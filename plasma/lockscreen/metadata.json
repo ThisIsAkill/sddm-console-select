@@ -1,0 +1,14 @@
+{
+    "KPackageStructure": "Plasma/Shell",
+    "KPlugin": {
+        "Authors": [ { "Name": "Console Select" } ],
+        "Description": "Console Select lock screen (only the lock screen; everything else comes from the Plasma desktop shell)",
+        "Id": "console-select.lockscreen",
+        "License": "GPL-3.0-or-later",
+        "Name": "Console Select lock screen",
+        "Version": "1.0",
+        "Website": "https://github.com/ThisIsAkill/sddm-console-select"
+    },
+    "X-Plasma-APIVersion": "2",
+    "X-Plasma-FallbackPackage": "org.kde.plasma.desktop"
+}

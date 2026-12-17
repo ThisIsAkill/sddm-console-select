@@ -88,7 +88,7 @@ Item {
                 text: s.ctx.failing ? "Incorrect password" : (s.ctx.capsLock ? "Caps Lock is on" : (s.ctx.busy ? "Loading…" : ""))
                 color: s.ctx.failing ? "#a02626" : s.dim
             }
-            Word { anchors.horizontalCenter: parent.horizontalCenter; caption: "Session"; label: s.ctx.sessionLabel; onClicked: s.ctx.stepSession(1) }
+            Word { anchors.horizontalCenter: parent.horizontalCenter; caption: s.ctx.sessionCaption; label: s.ctx.sessionText; visible: s.ctx.sessionsShown; onClicked: s.ctx.stepSession(1) }
             Word { anchors.horizontalCenter: parent.horizontalCenter; caption: "Keyboard"; label: s.ctx.layoutLabel; visible: s.ctx.multiLayout; onClicked: s.ctx.stepLayout() }
             Word { anchors.horizontalCenter: parent.horizontalCenter; label: "Next user"; visible: s.ctx.users.length > 1; onClicked: s.ctx.stepUser(1) }
         }

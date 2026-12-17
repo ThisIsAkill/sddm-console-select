@@ -22,7 +22,8 @@ FocusScope {
     }
 
     readonly property var cats: {
-        var list = [{ k: "user", label: "Users", glyph: "user" }, { k: "session", label: "Session", glyph: "screen" }]
+        var list = [{ k: "user", label: "Users", glyph: "user" }]
+        if (ctx.sessionsShown) list.push({ k: "session", label: ctx.sessionCaption || ctx.sessionText, glyph: ctx.sessionGlyph })
         if (ctx.multiLayout) list.push({ k: "keys", label: "Keyboard", glyph: "keys" })
         list.push({ k: "power", label: "Power", glyph: "power" })
         return list
@@ -56,7 +57,7 @@ FocusScope {
     }
     function pick(i) {
         if (kind === "user") { ctx.userIndex = i; ctx.focusPassword() }
-        else if (kind === "session") { ctx.sessionIndex = i; setCat(0) }
+        else if (kind === "session") { ctx.pickSession(i); setCat(0) }
         else if (kind === "keys") { keyboard.currentLayout = i; setCat(0) }
         else { powerSel = i; ctx[powerItems[i].run]() }
     }
@@ -174,7 +175,7 @@ FocusScope {
                         x: 142 * s.u; y: 62 * s.u
                         font.pixelSize: 20 * s.u
                         opacity: 0.85
-                        text: s.ctx.failing ? "Incorrect password." : (s.ctx.capsLock ? "Caps Lock is on." : (s.ctx.busy ? "Signing in…" : s.ctx.sessionLabel))
+                        text: s.ctx.failing ? "Incorrect password." : (s.ctx.capsLock ? "Caps Lock is on." : (s.ctx.busy ? s.ctx.busyText : s.ctx.sessionLabel))
                         color: s.ctx.failing ? "#ffd0d0" : (s.ctx.capsLock ? "#fff0b0" : "white")
                     }
                 }

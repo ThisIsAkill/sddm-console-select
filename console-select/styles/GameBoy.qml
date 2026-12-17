@@ -85,7 +85,7 @@ Item {
             anchors.right: parent.right; anchors.rightMargin: 120 * s.u
             y: parent.height - 150 * s.u - height
             spacing: 40 * s.u
-            Word { label: s.ctx.sessionLabel; onClicked: s.ctx.stepSession(1) }
+            Word { label: s.ctx.sessionText; visible: s.ctx.sessionsShown; onClicked: s.ctx.stepSession(1) }
             Word { label: s.ctx.layoutLabel; visible: s.ctx.multiLayout; onClicked: s.ctx.stepLayout() }
             Word { label: "Next user"; visible: s.ctx.users.length > 1; onClicked: s.ctx.stepUser(1) }
             Word { label: "Sleep"; visible: s.ctx.canSuspend; onClicked: s.ctx.suspend() }

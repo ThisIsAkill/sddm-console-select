@@ -78,7 +78,7 @@ Item {
                 text: s.ctx.failing ? "That password isn’t right" : (s.ctx.capsLock ? "Caps Lock is on" : (s.ctx.busy ? "One moment…" : ""))
                 color: s.ctx.failing ? "#ffc8d2" : s.lilac
             }
-            Word { anchors.horizontalCenter: parent.horizontalCenter; caption: "Session"; label: s.ctx.sessionLabel; onClicked: s.ctx.stepSession(1) }
+            Word { anchors.horizontalCenter: parent.horizontalCenter; caption: s.ctx.sessionCaption; label: s.ctx.sessionText; visible: s.ctx.sessionsShown; onClicked: s.ctx.stepSession(1) }
         }
 
         Row {

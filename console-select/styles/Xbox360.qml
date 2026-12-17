@@ -11,7 +11,7 @@ Item {
     readonly property real u: ctx.u
     readonly property var blades: [
         { label: "profile", tone: "#4f9f12" },
-        { label: "session", tone: "#d9760c" },
+        { label: (ctx.sessionCaption || ctx.sessionText).toLowerCase(), tone: "#d9760c" },
         { label: "system",  tone: "#4f7896" }
     ]
     property int blade: 0
@@ -198,7 +198,7 @@ Item {
                 }
                 T {
                     height: 28 * s.u; font.pixelSize: 20 * s.u
-                    text: s.ctx.failing ? "That password isn’t right" : (s.ctx.capsLock ? "Caps Lock is on" : (s.ctx.busy ? "Signing in…" : ""))
+                    text: s.ctx.failing ? "That password isn’t right" : (s.ctx.capsLock ? "Caps Lock is on" : (s.ctx.busy ? s.ctx.busyText : ""))
                     opacity: 0.9
                 }
                 Line { visible: s.ctx.users.length > 1; width: 260 * s.u; label: "Switch profile"; glyph: "user"; onClicked: s.ctx.stepUser(1) }
@@ -217,7 +217,7 @@ Item {
                     glyph: "screen"
                     chosen: s.ctx.sessionIndex === first + index
                     label: s.ctx.sessions[first + index].name
-                    onClicked: s.ctx.sessionIndex = first + index
+                    onClicked: s.ctx.pickSession(first + index)
                 }
             }
         }
@@ -241,7 +241,7 @@ Item {
         visible: s.ctx.form
         x: s.width * 0.875 - width; y: s.height - 84 * s.u
         font.pixelSize: 18 * s.u; opacity: 0.75
-        text: "← →  Blades      Enter  Sign in"
+        text: "← →  Blades      Enter  " + s.ctx.verb
     }
 
     SequentialAnimation {

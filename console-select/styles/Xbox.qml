@@ -69,11 +69,11 @@ Item {
             }
             T {
                 y: parent.height + 8 * s.u; font.pixelSize: 19 * s.u
-                text: s.ctx.failing ? "Incorrect password" : (s.ctx.capsLock ? "Caps Lock is on" : (s.ctx.busy ? "Signing in…" : ""))
+                text: s.ctx.failing ? "Incorrect password" : (s.ctx.capsLock ? "Caps Lock is on" : (s.ctx.busy ? s.ctx.busyText : ""))
                 color: s.ctx.failing ? "#ffcf8a" : "#8ad060"
             }
         }
-        Word { x: s.arcX(10); y: s.arcY(10) - height / 2; caption: "Session"; label: s.ctx.sessionLabel; onClicked: s.ctx.stepSession(1) }
+        Word { x: s.arcX(10); y: s.arcY(10) - height / 2; caption: s.ctx.sessionCaption; label: s.ctx.sessionText; visible: s.ctx.sessionsShown; onClicked: s.ctx.stepSession(1) }
         Row {
             x: s.arcX(24); y: s.arcY(24) - height / 2
             spacing: 36 * s.u

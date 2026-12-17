@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Small line icons drawn once on a canvas: power, sleep, restart, user,
-// screen, keys.
+// users, screen, keys.
 import QtQuick
 
 Canvas {
@@ -37,6 +37,15 @@ Canvas {
         } else if (kind === "user") {
             c.beginPath(); c.arc(w / 2, h * 0.32, m * 0.18, 0, tau); c.fill()
             c.beginPath(); c.arc(w / 2, h * 0.94, m * 0.36, Math.PI, tau); c.fill()
+        } else if (kind === "users") {
+            c.beginPath(); c.arc(w * 0.62, h * 0.3, m * 0.14, 0, tau); c.fill()
+            c.beginPath(); c.arc(w * 0.62, h * 0.86, m * 0.27, Math.PI, tau); c.fill()
+            c.globalCompositeOperation = "destination-out"
+            c.beginPath(); c.arc(w * 0.38, h * 0.38, m * 0.2, 0, tau); c.fill()
+            c.beginPath(); c.arc(w * 0.38, h * 0.98, m * 0.36, Math.PI, tau); c.fill()
+            c.globalCompositeOperation = "source-over"
+            c.beginPath(); c.arc(w * 0.38, h * 0.38, m * 0.15, 0, tau); c.fill()
+            c.beginPath(); c.arc(w * 0.38, h * 0.98, m * 0.3, Math.PI, tau); c.fill()
         } else if (kind === "screen") {
             c.strokeRect(w * 0.14, h * 0.2, w * 0.72, h * 0.46)
             c.beginPath(); c.moveTo(w / 2, h * 0.66); c.lineTo(w / 2, h * 0.84)

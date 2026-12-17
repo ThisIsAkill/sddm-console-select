@@ -99,7 +99,7 @@ Item {
                     }
                 }
             }
-            Tile { glyph: "screen"; label: s.ctx.sessionLabel; onClicked: s.ctx.stepSession(1) }
+            Tile { glyph: s.ctx.sessionGlyph; label: s.ctx.sessionText; visible: s.ctx.sessionsShown; onClicked: s.ctx.stepSession(1) }
             Tile { glyph: "keys"; label: s.ctx.layoutLabel; visible: s.ctx.multiLayout; onClicked: s.ctx.stepLayout() }
             Tile { glyph: "sleep"; label: "Sleep"; visible: s.ctx.canSuspend; onClicked: s.ctx.suspend() }
             Tile { glyph: "restart"; label: "Restart"; visible: s.ctx.canReboot; onClicked: s.ctx.reboot() }
@@ -135,7 +135,7 @@ Item {
             }
             T {
                 height: 28 * s.u; font.pixelSize: 19 * s.u
-                text: s.ctx.failing ? "Incorrect password" : (s.ctx.capsLock ? "Caps Lock is on" : (s.ctx.busy ? "Signing in…" : ""))
+                text: s.ctx.failing ? "Incorrect password" : (s.ctx.capsLock ? "Caps Lock is on" : (s.ctx.busy ? s.ctx.busyText : ""))
                 color: s.ctx.failing ? "#ffd0d4" : "white"; opacity: 0.9
             }
         }
@@ -144,7 +144,7 @@ Item {
             anchors.right: parent.right; anchors.rightMargin: 80 * s.u
             y: parent.height - 84 * s.u
             opacity: 0.7; font.pixelSize: 18 * s.u
-            text: "Enter  Sign in      ← →  User      Tab  Move"
+            text: "Enter  " + s.ctx.verb + "      ← →  User      Tab  Move"
         }
     }
 

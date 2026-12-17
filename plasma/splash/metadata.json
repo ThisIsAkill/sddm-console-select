@@ -1,0 +1,13 @@
+{
+    "KPackageStructure": "Plasma/LookAndFeel",
+    "KPlugin": {
+        "Authors": [ { "Name": "Console Select" } ],
+        "Description": "The Console Select login styles carried into the Plasma start-up splash",
+        "Id": "console-select",
+        "License": "GPL-3.0-or-later",
+        "Name": "Console Select",
+        "Version": "1.0",
+        "Website": "https://github.com/ThisIsAkill/sddm-console-select"
+    },
+    "X-Plasma-APIVersion": "2"
+}

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<!-- Console Select lock screen settings: kscreenlockerrc [Greeter][LnF][General].
+     Strings, read the same way as the SDDM theme's theme.conf. -->
+<kcfg xmlns="http://www.kde.org/standards/kcfg/1.0"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.kde.org/standards/kcfg/1.0
+      http://www.kde.org/standards/kcfg/1.0/kcfg.xsd" >
+  <kcfgfile name=""/>
+  <group name="General">
+    <entry name="formScreen" type="String"><default>DP-2</default></entry>
+    <entry name="shuffle" type="String"><default>true</default></entry>
+    <entry name="defaultStyle" type="String"><default>ps3</default></entry>
+    <entry name="clock24" type="String"><default>true</default></entry>
+    <entry name="uiScale" type="String"><default>1.0</default></entry>
+    <entry name="ps5Tone" type="String"><default>dark</default></entry>
+  </group>
+</kcfg>
