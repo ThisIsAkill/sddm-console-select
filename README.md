@@ -111,3 +111,37 @@ Render previews in a private virtual KWin: `tools/preview.sh "<script>"` (see `t
 Code and artwork: GPL-3.0-or-later (see `LICENSE`).
 Fonts, each under the SIL Open Font License 1.1 (texts in `console-select/fonts/`):
 Press Start 2P, Michroma, Oxanium, Outfit, Lilita One, Varela Round.
+
+## Boot splash and boot menu
+
+The start of the day in the same style: a Plymouth splash with a still ribbon
+of light over a deep blue gradient and five quiet dots breathing in the
+corner, and a Limine boot menu over the same scene. The splash is kept still
+on purpose: Plymouth draws on the CPU for every connected output, so only the
+dots are redrawn each frame. The login screen then rises out of black.
+
+![Boot splash](docs/screenshots/boot-splash.jpg)
+
+An encrypted disk asks for its passphrase in a floating field like the login
+screen's, with the same Outfit type and a Caps Lock note. The scene is sized
+for the main screen; other screens show its middle.
+
+Install (each script backs up or remembers what it replaces):
+
+    sudo plymouth/install.sh       # copies the theme, makes it the default, rebuilds the initramfs
+    sudo limine/install.sh         # wallpaper + colours in limine.conf
+
+`limine/install.sh` copies the wallpaper to `<ESP>/console-select/` and
+changes only the global options at the top of `limine.conf` (between two
+marker comments); boot entries are never touched and a dated backup is written
+first. Options it replaces are commented out, not deleted. Undo with
+`sudo plymouth/install.sh --uninstall` and `sudo limine/install.sh --uninstall`.
+
+Preview the splash without rebooting: `plymouth/preview.sh /tmp/boot-preview`
+(Xvfb, bubblewrap, ImageMagick and xdotool). After changing the artwork run
+`plymouth/render.py` (numpy, Pillow); it redraws the images, the glyphs and
+the Limine wallpaper.
+
+    plymouth/console-select/    Plymouth script theme (installed)
+    plymouth/render.py          draws its images and the Limine wallpaper
+    limine/                     wallpaper, interface options, install script

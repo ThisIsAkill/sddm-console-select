@@ -1,0 +1,9 @@
+[Plymouth Theme]
+Name=Console Select
+Description=Ribbons of light over a deep blue gradient, matching the Console Select login screen.
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/console-select
+ScriptFile=/usr/share/plymouth/themes/console-select/console-select.script
+ConsoleLogBackgroundColor=0x0e1c3b

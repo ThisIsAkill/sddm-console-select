@@ -2,3 +2,7 @@
 *.png
 !console-select/preview.png
 __pycache__/
+# Boot splash and boot menu artwork (installed from the repo)
+!plymouth/console-select/*.png
+!plymouth/console-select/glyphs/*.png
+!limine/wallpaper.png
